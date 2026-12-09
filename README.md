@@ -1,34 +1,68 @@
-# Thomas Alderman | AI & Automation Portfolio
+# Thomas Alderman | Applied AI & Automation
 
-I am a U.S. Navy veteran with an aviation electronics background and a government and economics education at the University of Texas at Austin. I am interested in building practical systems with AI, particularly where research, automation, and business operations intersect.
+**Independent AI systems builder · U.S. Navy veteran · UT Austin government and economics background**
 
-My approach is hands-on: define the problem, design the workflow, use AI-assisted development to implement it, test the results, and improve what does not work. I am not a traditional software engineer; I am a self-directed builder who enjoys learning the technical side of a problem and connecting it to a business objective.
+I design and develop AI-assisted software systems that connect research, decision-making, automation and business operations. My work emphasizes structured outputs, deterministic controls, reproducible experiments, and human approval for consequential actions.
+
+[Public website](https://tomgoldmedia.com) | [Technical case studies](#selected-projects) | [Engineering evidence](docs/engineering-evidence.md) | [Runnable demonstrations](examples/README.md)
 
 ## Selected projects
 
-| Project | Focus | Status |
-| --- | --- | --- |
-| [Tom Gold Media Studio](projects/tom-gold-media.md) | AI-assisted media production, workflow orchestration, quality control, publishing integrations | Working local application; integration and live-publishing validation ongoing |
-| [MSATS](projects/msats.md) | Multi-agent investment research, adversarial review, decision governance | Experimental research project; staged development |
-| [Trading automation](projects/trading-automation.md) | Python, broker APIs, paper testing, risk controls | Experimental; no performance claims |
-| [Tom Gold Media website](projects/website.md) | Static web development, deployment and platform integration support | Public-facing website |
-| [Business operations](projects/business-operations.md) | Finance and administration in an AI-oriented business | Professional experience |
+| Project | Engineering focus | Evidence |
+|---|---|---|
+| [MSATS](projects/msats.md) | Multi-agent research, evidence lineage, governance, model gateway | 15-agent synthetic workflow; five model-backed research seats evaluated |
+| [Tom Gold Media Studio](projects/tom-gold-media.md) | Full-stack application, render orchestration, OAuth, publishing state | Local Windows workflows; documented benchmarks and mocked API testing |
+| [Trading automation](projects/trading-automation.md) | Broker APIs, strategy experiments, risk controls | Practice-account research and independent tooling |
+| [Tom Gold Media website](projects/website.md) | Static site generation, deployment, privacy and integration support | [Live website](https://tomgoldmedia.com) |
+| [Intelligent Care Alliance](projects/business-operations.md) | Financial administration and AI business operations | Professional experience; no employer code or data |
 
-## Technical interests
+## Engineering evidence at a glance
 
-- AI-assisted programming and multi-agent workflows
-- Python, REST APIs, OAuth, data handling and automation
-- React/TypeScript and FastAPI application architecture
-- Testing, quality gates, human-in-the-loop review and operational reliability
-- Financial analysis, research and business processes
+| Measurement | Documented result |
+|---|---|
+| Structured AI experiment | 39/41 valid model attempts across 5 synthetic scenarios |
+| Evidence integrity | All 5 decision-record hash chains verified in that run |
+| Local media workflow | 10-video browser smoke test, no console errors reported |
+| Incremental render | 10.4 seconds versus 186 seconds for a full benchmark render |
+| Local speech recognition | 10–17× real-time GPU transcription on synthetic speech |
 
-## Example implementation
+These are historical, project-reported measurements, not independent certifications. See [measurement context and limitations](docs/engineering-evidence.md). No investment performance claims are made.
 
-[Approval gate demonstration](examples/approval_gate.py) — a small, original Python example illustrating version-specific human approval and duplicate prevention. It is a standalone educational example, not a copy of production code.
+## Architecture philosophy
 
-## Public demonstration
+```mermaid
+flowchart LR
+    A[Inputs and requirements] --> B[AI-assisted analysis or production]
+    B --> C[Structured outputs]
+    C --> D[Deterministic validation]
+    D --> E{Acceptance gate}
+    E -->|Reject or revise| B
+    E -->|Pass| F[Human approval or bounded decision]
+    F --> G[Audit record and feedback]
+```
 
-- [Tom Gold Media](https://tomgoldmedia.com)
-- [YouTube channel](https://www.youtube.com/@tomgoldmedia)
+Across both flagship projects, the recurring pattern is to separate probabilistic AI outputs from deterministic validation, restrict authority, record decisions and make failure visible.
 
-The original development repositories remain private. This portfolio contains public-safe project summaries and illustrative examples rather than proprietary source code, credentials, or client information. I am happy to discuss design trade-offs and provide further demonstrations during an interview.
+## Technical capabilities
+
+| Area | Technologies and patterns used in my projects |
+|---|---|
+| AI systems | Multi-agent orchestration, mock providers, structured JSON, adversarial review, model budgets |
+| Application development | Python, FastAPI, React, TypeScript, Vite, Tailwind, SQLite |
+| Integrations | REST APIs, OAuth 2.0, PKCE, platform-specific adapters, broker practice APIs |
+| Reliability | State machines, idempotency, persistent queues, retries, fail-closed checks, audit trails |
+| Media | FFmpeg, Faster-Whisper, Pillow, Kokoro, local Ollama models, scene caching |
+| Delivery | Git branches, test suites, browser smoke tests, Cloudflare static hosting |
+
+## Explore the engineering work
+
+- [Engineering evidence and limitations](docs/engineering-evidence.md)
+- [Design decisions and trade-offs](docs/design-decisions.md)
+- [Safety and reliability patterns](docs/safety-and-reliability.md)
+- [Runnable Python examples and tests](examples/README.md)
+
+## About my contribution
+
+I lead the project direction, architecture requirements, acceptance criteria, iteration and evaluation, using AI coding tools extensively to assist implementation. My professional background includes aviation electronics in the Navy and financial/administrative work at Intelligent Care Alliance. I am pursuing roles in applied AI, automation, implementation, technical operations and solutions-oriented work.
+
+This public portfolio is a deliberately sanitized companion to private development repositories. The code samples are newly written educational reconstructions, not production source. I welcome technical walkthroughs of my actual projects during interviews.
