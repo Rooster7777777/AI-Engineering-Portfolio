@@ -98,3 +98,8 @@ Credentials are separated from the repository and application database in the do
 I established the product requirements, brand, production workflows, review gates and platform integration goals; directed AI-assisted implementation and iterative testing; and started publishing original content. The application is functioning locally, while live multi-platform integration and deployment validation remain ongoing.
 
 [Public brand website](https://tomgoldmedia.com) · [Engineering evidence](../docs/engineering-evidence.md) · [Example approval gate](../examples/approval_gate.py)
+
+## Further technical reading
+
+- [Full-stack system design](../docs/studio-system-design.md)
+- [Independent incremental scene cache demonstration](../examples/scene_cache.py)
