@@ -1,33 +1,91 @@
-# MSATS — Multi-agent investment research system
+# MSATS | Multi-agent AI research and decision governance
 
-**Purpose:** Explore whether structured, adversarial AI research can improve the transparency and consistency of investment reasoning compared with a single model producing an unchallenged opinion.
+**Problem:** A single model can generate a persuasive investment thesis without reliably checking facts, accounting for contrary evidence or respecting risk boundaries. MSATS explores an alternative: a governed research workflow where independent reasoning is evaluated by deterministic controls.
 
-## Design
+**Status:** Experimental. An offline 15-agent workflow and a five-seat model-backed experiment are documented in the private development branches. The broader organizational architecture is a design, not a claim of 63 live autonomous agents.
+
+## System architecture
 
 ```mermaid
 flowchart TD
- A[Research inputs] --> B[Macro and market analysis]
- B --> C[Bull case]
- B --> D[Bear case]
- C --> E[Independent challenge and falsification]
- D --> E
- E --> F[Decision committee]
- F --> G[Risk and evidence gates]
- G --> H[Documented decision or no action]
+ S[Locked evidence snapshot] --> C[Candidate construction]
+ C --> P[Deterministic prefilter]
+ P --> M[Macro research]
+ P --> Q[Quant analysis]
+ M --> B[Independent bull thesis]
+ Q --> B
+ M --> H[Independent bear thesis]
+ Q --> H
+ B --> R[Red team]
+ H --> R
+ R --> X[Bounded rebuttal]
+ X --> F[Deterministic factual referee]
+ F --> K[Committee rules]
+ K --> I[CIO recommendation]
+ I --> L[Portfolio review]
+ L --> V[Independent risk gate]
+ V --> A[Sealed decision and audit]
+ A --> D[Read-only Mission Control]
+ K -->|Insufficient evidence| A
+ V -->|Veto| A
 ```
 
-The design separates research, competing interpretations, adversarial review and decision governance. A decision record captures assumptions, evidence, objections and the rationale for an outcome. A no-action result is a valid decision rather than a system failure.
+The organization design covers 11 departments and a role registry that evolved from 62 to 63 roles. The first functioning committee slice uses 15 agents; five reasoning seats are model-backed in the A2 experiment and other seats are deterministic. Role assignment, permitted inputs and outputs, communication scope, timeout and evaluation responsibilities are defined explicitly.
 
-## My contribution and approach
+## Technical components
 
-- Developed the organizational architecture, agent responsibilities and decision boundaries.
-- Designed a staged development process with validation gates before expanding functionality.
-- Worked on a multi-agent committee and mechanisms for challenging unsupported conclusions.
-- Designed the Decision DNA concept to preserve the reasoning behind decisions for later review.
-- Explored how simulation and risk controls could be used to evaluate the system before any broader deployment.
+| Component | Responsibility |
+|---|---|
+| Evidence store | Append-only records with hash-chain integrity; locked input snapshots |
+| Agent framework | Typed records, role registry, bounded communication and retries |
+| Model gateway | Provider abstraction, policy enforcement and usage accounting |
+| Referee | Checks claimed facts against stored evidence and identifies contradictions |
+| Committee | Deterministic admissibility rules rather than a popularity vote |
+| Risk | Independent hypothetical authorization/veto boundary |
+| Mission Control | Read-only event visualization and replay; no order-control authority |
+| Broker connector | Separate practice-data integration; outside synthetic experiment execution |
 
-## Status
+### Workflow and authority
 
-Experimental research and staged development, not a commercial investment product. Architecture, governance, agent-framework and red-team development are maintained in private branches. No claims are made about validated investment returns or production readiness.
+Independent bull/bear work is completed before cross-examination to reduce anchoring. Red-team objections are targeted at specific claims; rebuttal is bounded. The referee verifies evidence before the committee evaluates admissible outcomes. Model recommendations cannot bypass the independent deterministic risk gate. Terminal outcomes include abstention, rejection and expiry, not only approval.
 
-The proprietary research, prompts, strategy details and source code are intentionally not published here.
+```mermaid
+sequenceDiagram
+ participant O as Orchestrator
+ participant A as Research seats
+ participant R as Red team
+ participant F as Referee
+ participant G as Rules and risk
+ participant E as Evidence store
+ O->>E: Lock snapshot
+ O->>A: Assign scoped tasks
+ A-->>O: Structured theses
+ O->>R: Request critique
+ R-->>O: Claim-level objections
+ O->>A: Bounded rebuttal
+ A-->>F: Revised claims
+ F-->>G: Verification results
+ G-->>E: Terminal decision and audit record
+```
+
+## Decision DNA and observability
+
+The decision record is intended to make an outcome inspectable: evidence, agent outputs, objections, rule results and the final decision are linked. A verified hash chain provides tamper-evidence for the recorded sequence; it does not guarantee that the underlying evidence is true. Mission Control projects durable events into a read-only timeline, with ordering and replay semantics.
+
+## Recorded experiment: October 16, 2026
+
+Five synthetic scenarios exercised the five model-backed reasoning seats. Private experiment documentation records:
+
+- 39 of 41 attempts produced valid output (approximately 95%); an outage and a malformed response were retried.
+- 109 claims were reviewed; 24 were unverified and were withdrawn or caught.
+- All five decision-record hash chains verified.
+- No permission violations or invented references were reported under the experiment checks.
+- A criterion was not met, and the run exposed a committee-policy gap in how conflicting analysis was treated. A separate memorandum-provenance issue was also identified in verification.
+
+This is useful engineering evidence precisely because the run surfaced flaws. It is **not** proof of profitable trading or production readiness. All scenarios were synthetic; the underlying run was not a live execution system.
+
+## My role
+
+I directed the organizational architecture, decision governance, testing milestones and scope boundaries; used AI-assisted development to build the system in stages; reviewed experimental findings and prioritized further validation. The public diagrams simplify the actual implementation without exposing private strategy parameters, prompts or source code.
+
+Related: [engineering evidence](../docs/engineering-evidence.md) · [illustrative evidence-chain code](../examples/evidence_chain.py)
