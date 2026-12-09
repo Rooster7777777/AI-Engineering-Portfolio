@@ -89,3 +89,9 @@ This is useful engineering evidence precisely because the run surfaced flaws. It
 I directed the organizational architecture, decision governance, testing milestones and scope boundaries; used AI-assisted development to build the system in stages; reviewed experimental findings and prioritized further validation. The public diagrams simplify the actual implementation without exposing private strategy parameters, prompts or source code.
 
 Related: [engineering evidence](../docs/engineering-evidence.md) · [illustrative evidence-chain code](../examples/evidence_chain.py)
+
+## Further technical reading
+
+- [System design and control boundaries](../docs/msats-system-design.md)
+- [Experiment review and incident analysis](../docs/msats-experiment-review.md)
+- [Independent policy gate demonstration](../examples/policy_gate.py)
