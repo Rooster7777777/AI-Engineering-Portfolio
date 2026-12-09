@@ -2,6 +2,10 @@
 
 **Independent AI systems builder · U.S. Navy veteran · UT Austin government and economics background**
 
+[![Portfolio checks](https://github.com/Rooster7777777/AI-Engineering-Portfolio/actions/workflows/portfolio-tests.yml/badge.svg)](https://github.com/Rooster7777777/AI-Engineering-Portfolio/actions/workflows/portfolio-tests.yml)
+
+**For technical reviewers:** [Start here](docs/technical-review-guide.md) · [MSATS system design](docs/msats-system-design.md) · [Studio system design](docs/studio-system-design.md) · [Experiment and incident analysis](docs/msats-experiment-review.md)
+
 I design and develop AI-assisted software systems that connect research, decision-making, automation and business operations. My work emphasizes structured outputs, deterministic controls, reproducible experiments, and human approval for consequential actions.
 
 [Public website](https://tomgoldmedia.com) | [Technical case studies](#selected-projects) | [Engineering evidence](docs/engineering-evidence.md) | [Runnable demonstrations](examples/README.md)
@@ -56,6 +60,9 @@ Across both flagship projects, the recurring pattern is to separate probabilisti
 
 ## Explore the engineering work
 
+- [MSATS: detailed system design and model governance](docs/msats-system-design.md)
+- [MSATS: experimental evaluation and incident analysis](docs/msats-experiment-review.md)
+- [Studio: full-stack design and failure handling](docs/studio-system-design.md)
 - [Engineering evidence and limitations](docs/engineering-evidence.md)
 - [Design decisions and trade-offs](docs/design-decisions.md)
 - [Safety and reliability patterns](docs/safety-and-reliability.md)
